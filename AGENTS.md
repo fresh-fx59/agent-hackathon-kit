@@ -7,9 +7,8 @@ Working agreements for any coding agent in this repo.
 Case-06 implementation may use Codex. Do not block delivery on Claude Code
 subscription limits. Keep model use proportionate: provider-free implementation,
 tests and review need no model call; use the exact target runtime only for an
-accepted target arm. The archived `cases/6-log-analisys-codex/` artifacts remain
-planning/review documents, not build targets; implement only from the
-authoritative Sherlock specification.
+accepted target arm. Implement only from the authoritative Sherlock
+specification (below).
 
 Sherlock development also follows `cases/06-dev-logging/sherlock/AGENTS.md`.
 
@@ -104,23 +103,18 @@ just seen the incident and knows whether the pattern is real. Async review is
 the compromise you make when no human is present; here one always is.
 
 Authoritative spec: `cases/06-dev-logging/docs/specs/2026-07-28-sherlock-simplest-approach-design.md`
-(supersedes `claude-code/docs/specs/2026-07-28-design.md`, whose deterministic
-parsing spine is retired — see the spec's evidence section for why).
+(it replaces the earlier design, whose deterministic parsing spine is retired —
+see the spec's evidence section for why).
 
 ## Folder rules
 
-- `cases/06-dev-logging/claude-code/` — the case-06 solution (the submittable
-  deliverable). All implementation code, docs, and specs live here.
-  Authoritative docs: `docs/specs/2026-07-28-design.md` (design incl.
-  cross-review amendments) and `docs/specs/2026-07-28-cross-review-codex.md`
-  (pinned team contracts).
-- `cases/6-log-analisys-codex/` — Codex artifacts only (review/planning
-  archive). Must never contain `benchmark.py` or `test_*.py`:
-  `scripts/verify.sh` autoglobs those repo-wide into the CI gate.
-- Everything else — the rehearsal kit (mocks, MCP lib, rehearsal cases,
-  scaffolder, CI). Contract for every case benchmark: `--self-test` (exit
-  0/1) and `--score-only` (one numeric line); `ci/gate.sh` prints the
-  `benchmark score: N (min M)` line.
+- `cases/06-dev-logging/sherlock/` — the case-06 development tree: skill
+  versions (`skills/vN`), tools, docs and measurements. Its own `AGENTS.md`
+  holds the development rules.
+- `cases/06-dev-logging/docs/specs/` — the case-06 specs.
+- `cases/06-dev-logging/claude-code/` — earlier run records only
+  (`artifacts/`, `docs/runs.jsonl`); not a build target.
+- `docs/` — repo-wide documents (`judging-criteria.md`); `hack/` — helper scripts.
 
 ## Constraints
 
@@ -129,4 +123,5 @@ parsing spine is retired — see the spec's evidence section for why).
 - Russian prose for jury-facing artifacts (SKILL.md, README, workflows,
   reports); English code and identifiers.
 - Repo stays **private until the hackathon ends** (answer keys live here).
-- `bash scripts/verify.sh` must stay green; run it before pushing.
+- There is no repository-wide verify script (`scripts/verify.sh` does not
+  exist). Before pushing, run the test suites of the components you changed.
