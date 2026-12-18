@@ -31,8 +31,9 @@ from scratch. Benchmark engineering alone is not completion.
    must never substitute for the exact target-model acceptance run.
    Batch independent shell work into one tool call. Budget about 40 tool calls
    per task; if more appear necessary, first ask `claude -p` for an economy
-   review, then continue if the work still needs them. Delegate file reading and
-   test runs to bounded subagents; do not grind them in the main loop. Use
+   review, then continue if the work still needs them. Delegate file reading or
+   test runs to a bounded subagent when the output is large and the pieces are
+   independent; work directly when a handful of calls is enough. Use
    `claude -p` with a fitting model and effort when an independent opinion helps.
 5. **Investigate before fixing.** Inspect actual logs and request/tool traces;
    test competing explanations. Research relevant current primary documentation
